@@ -3,9 +3,15 @@
 	"Author": "Si",
 	"Description": "Bundle that adds your unchosen option to the farm cave.",
 	"Version": "1.0.0",
-	"UniqueID": "Si.FCFB",
+	"UniqueID": "Si.FCOB",
 	"UpdateKeys": [ "Nexus:" ],
 	"ContentPackFor": {
 		"UniqueID": "Pathoschild.ContentPatcher"
 	},
+	"Dependencies": [
+		{
+			"UniqueID": "DLX.Bundles",
+			"IsRequired": true
+		},
+	],
 }

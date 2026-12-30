@@ -17,66 +17,149 @@
 	
 	"Changes": [
 
-		// check what fruit shows up in cave
-		// patch data/locations farmcave forage field
-		// only load if mushroom cave selected, don't if fruit cave selected
-		// OR maybe if player has fruit cave, bats leave mushrooms instead (or some other critter)
-		// leave fruit in bundle, attract fruit bats; leave mushrooms on ground, spores spread and more grow
+		// Bundle Icon
 
-		// action UB_PlaceBundle {{ModId}}_R1B1
+		{
+			"Action": "Load",
+			"Target": "Mods/{{ModId}}/icon",
+			"FromFile": "icon.png",
+		},
 
-		// Bundle Trigger Action
+		// Bundle Trigger Actions
 
 		{
 			"Action": "EditData",
 			"Target": "Data/TriggerActions",
 			"Entries": {
-				"{{ModId}}_CaveBundleTrigger": {
-					"Id": "{{ModId}}_CaveBundleTrigger",
+				"{{ModId}}_FruitBundleTrigger": {
+					"Id": "{{ModId}}_FruitBundleTrigger",
 					"MarkActionApplied": true,
 					"Trigger": "DayEnding",
-					"Condition": "PLAYER_HAS_SEEN_EVENT Host 65",
+					"Condition": "PLAYER_HAS_SEEN_EVENT Host 65, FARM_CAVE Mushrooms",
 					"Actions": [
-						"UB_PlaceBundle {{ModId}}_CaveBundle",
+						"UB_PlaceBundle {{ModId}}_FruitBundle",
 					]
-				}
+				},
+				"{{ModId}}_MushroomBundleTrigger": {
+					"Id": "{{ModId}}_MushroomBundleTrigger",
+					"MarkActionApplied": true,
+					"Trigger": "DayEnding",
+					"Condition": "PLAYER_HAS_SEEN_EVENT Host 65, FARM_CAVE Bats",
+					"Actions": [
+						"UB_PlaceBundle {{ModId}}_MushroomBundle",
+					]
+				},
 			},
 		},
 
-		// Bundle
+		// Bundles
 
 		{
 			"Action":"EditData",
 			"Target":"UnlockableBundles/Bundles",
 			"Entries":{
-			// First bundle
-			"{{ModId}}_CaveBundle":{
-				"Location":"FarmCave",
-				"ShopPosition":"{{X}}, {{Y}}",
-				"ShopType": "CCBundle",
-				// "ShopTexture":"Mods/{{ModId}}/basket",
-				// "JunimoNoteTexture": "UnlockableBundles/UI/RaccoonJunimoNote",
-				// "BundleIconAsset": "Mods/{{ModId}}/icon",
-				// "BundleCompletedRibbon": "{{ModId}}_ribbon",
-				"DrawQuestionMark": true,
-				"QuestionMarkOffset": "32, 48",
-				"InstantShopRemoval": true,
-				"BundleSlots": 4,
-				"Price": {
-					"(O)562": 5, // tigers eye
-					"(O)564": 5, // opal
-					"(O)542": 5, // calcite
+				// Fruit bundle
+				"{{ModId}}_FruitBundle":{
+					"Location":"FarmCave",
+					"ShopPosition":"{{X}}, {{Y}}",
+					"ShopType": "CCBundle",
+					"BundleIconAsset": "Mods/{{ModId}}/icon",
+					"DrawQuestionMark": true,
+					"QuestionMarkOffset": "32, 48",
+					"InstantShopRemoval": true,
+					"BundleSlots": 5,
+					"Price": {
+						"(O)296": 3, // salmonberry
+						"(O)396": 3, // spice berry
+						"(O)410": 3, // blackberry
+						"(O)406": 3, // wild plum
+						"(O)414": 3, // crystal fruit
+					},
+					"BundleReward": {
+						"(O)78": 5, // cave carrot
+					},
+					"SpecialPlacementRequirements": [
+						{"Type": "TriggerAction"},
+					],
+					"BundleCompletedActions": [
+						"AddMail All {{ModId}}_FruitBundleDone received",
+					],
 				},
-				"BundleReward": {
-					"(O)78": 5, // cave carrot
+				// Fruit bundle
+				"{{ModId}}_MushroomBundle":{
+					"Location":"FarmCave",
+					"ShopPosition":"{{X}}, {{Y}}",
+					"ShopType": "CCBundle",
+					"BundleIconAsset": "Mods/{{ModId}}/icon",
+					"DrawQuestionMark": true,
+					"QuestionMarkOffset": "32, 48",
+					"InstantShopRemoval": true,
+					"BundleSlots": 5,
+					"Price": {
+						"(O)257": 3, // morel
+						"(O)281": 3, // chantarelle
+						"(O)404": 3, // common
+						"(O)420": 3, // red
+						"(O)422": 3, // purple
+					},
+					"BundleReward": {
+						"(O)78": 5, // cave carrot
+					},
+					"SpecialPlacementRequirements": [
+						{"Type": "TriggerAction"},
+					],
+					"BundleCompletedActions": [
+						"AddMail All {{ModId}}_MushroomBundleDone received",
+					],
 				},
-				"SpecialPlacementRequirements": [
-					{"Type": "TriggerAction"},
-				],
-				"BundleCompletedActions": [
-					"AddMail All {{ModId}}_CaveBundleDone received",
-				],
 			},
+		},
+
+		// Forage Patches
+
+		{
+            "Action": "EditMap",
+            "Target": "Maps/FarmCave",
+            "MapProperties": {
+                "ForceSpawnForageables": "T"
+            },
+			"MapTiles": [
+                {
+                    "Position": { "X": 10, "Y": 8 },
+                    "Layer": "Back",
+                    "NoSpawn": false,
+                }
+            ],
+		},
+
+		{
+			"Action": "EditData",
+			"Target":"Data/Locations",
+			"TargetField": ["FarmCave", "Forage"],
+			"Entries": {
+				// // Fruit Forage
+				// "{{ModId}}_FruitForage": {
+				// 	"Id": "{{ModId}}_FruitForage",
+				// 	"ItemId": "(O){{Random:613, 634, 635, 636, 637, 638, 296, 410, 406, 396, 414, 296, 410, 406, 396, 414}}", // apple, apricot, orange, peach, pomegranate, cherry, salmonberry, blackberry, wild plum, spice berry, crystal fruit
+				// 	"MaxItems": 1,
+				// 	"Chance": 0.51,
+				// 	"Condition": "PLAYER_HAS_MAIL All {{ModId}}_FruitBundleDone",
+				// },
+				"{{ModId}}_FruitForage": {
+					"Id": "{{ModId}}_FruitForage",
+					"ItemId": "(O)613",
+					// "MaxItems": 1,
+					// "Chance": 0.99,
+					// "Condition": "PLAYER_HAS_MAIL All {{ModId}}_FruitBundleDone",
+				},
+				// Mushroom Forage
+				"{{ModId}}_MushroomForage": {
+					"Id": "{{ModId}}_MushroomForage",
+					"ItemId": "(O){{Random:257, 257, 257, 281, 281, 281, 404, 404, 404, 404, 420, 420, 422}}", // morel, chantarelle, common, red, purple
+					"MaxItems": 1,
+					"Chance": 0.51,
+					"Condition": "PLAYER_HAS_MAIL All {{ModId}}_MushroomBundleDone",
+				},
 			},
 		},
 
