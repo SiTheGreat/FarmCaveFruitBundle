@@ -1,7 +1,7 @@
 {
-	"Name": "[Si] Farm Cave Fruit Bundle",
+	"Name": "[Si] Farm Cave Option Bundle",
 	"Author": "Si",
-	"Description": "Bundle that adds fruit bats to a mushroom farm cave.",
+	"Description": "Bundle that adds your unchosen option to the farm cave.",
 	"Version": "1.0.0",
 	"UniqueID": "Si.FCFB",
 	"UpdateKeys": [ "Nexus:" ],
