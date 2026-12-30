@@ -1,0 +1,84 @@
+{
+	"Format": "2.9.0",
+
+	"ConfigSchema": {
+
+			"X": {
+				"Default": 9,
+				"Description": "Numerical value of X coordinate of bundle."
+			},
+
+			"Y": {
+				"Default": 9,
+				"Description": "Numerical value of Y coordinate of bundle."
+			},
+
+	},
+	
+	"Changes": [
+
+		// check what fruit shows up in cave
+		// patch data/locations farmcave forage field
+		// only load if mushroom cave selected, don't if fruit cave selected
+		// OR maybe if player has fruit cave, bats leave mushrooms instead (or some other critter)
+		// leave fruit in bundle, attract fruit bats; leave mushrooms on ground, spores spread and more grow
+
+		// action UB_PlaceBundle {{ModId}}_R1B1
+
+		// Bundle Trigger Action
+
+		{
+			"Action": "EditData",
+			"Target": "Data/TriggerActions",
+			"Entries": {
+				"{{ModId}}_CaveBundleTrigger": {
+					"Id": "{{ModId}}_CaveBundleTrigger",
+					"MarkActionApplied": true,
+					"Trigger": "DayEnding",
+					"Condition": "PLAYER_HAS_SEEN_EVENT Host 65",
+					"Actions": [
+						"UB_PlaceBundle {{ModId}}_CaveBundle",
+					]
+				}
+			},
+		},
+
+		// Bundle
+
+		{
+			"Action":"EditData",
+			"Target":"UnlockableBundles/Bundles",
+			"Entries":{
+			// First bundle
+			"{{ModId}}_CaveBundle":{
+				"Location":"FarmCave",
+				"ShopPosition":"{{X}}, {{Y}}",
+				"ShopType": "CCBundle",
+				// "ShopTexture":"Mods/{{ModId}}/basket",
+				// "JunimoNoteTexture": "UnlockableBundles/UI/RaccoonJunimoNote",
+				// "BundleIconAsset": "Mods/{{ModId}}/icon",
+				// "BundleCompletedRibbon": "{{ModId}}_ribbon",
+				"DrawQuestionMark": true,
+				"QuestionMarkOffset": "32, 48",
+				"InstantShopRemoval": true,
+				"BundleSlots": 4,
+				"Price": {
+					"(O)562": 5, // tigers eye
+					"(O)564": 5, // opal
+					"(O)542": 5, // calcite
+				},
+				"BundleReward": {
+					"(O)78": 5, // cave carrot
+				},
+				"SpecialPlacementRequirements": [
+					{"Type": "TriggerAction"},
+				],
+				"BundleCompletedActions": [
+					"AddMail All {{ModId}}_CaveBundleDone received",
+				],
+			},
+			},
+		},
+
+	]
+}

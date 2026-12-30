@@ -1,0 +1,11 @@
+{
+	"Name": "[Si] Farm Cave Fruit Bundle",
+	"Author": "Si",
+	"Description": "Bundle that adds fruit bats to a mushroom farm cave.",
+	"Version": "1.0.0",
+	"UniqueID": "Si.FCFB",
+	"UpdateKeys": [ "Nexus:" ],
+	"ContentPackFor": {
+		"UniqueID": "Pathoschild.ContentPatcher"
+	},
+}
