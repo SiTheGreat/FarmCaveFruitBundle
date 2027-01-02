@@ -115,53 +115,5 @@
 			},
 		},
 
-		// Forage Patches
-
-		{
-            "Action": "EditMap",
-            "Target": "Maps/FarmCave",
-            "MapProperties": {
-                "ForceSpawnForageables": "T"
-            },
-			"MapTiles": [
-                {
-                    "Position": { "X": 10, "Y": 8 },
-                    "Layer": "Back",
-                    "NoSpawn": false,
-                }
-            ],
-		},
-
-		{
-			"Action": "EditData",
-			"Target":"Data/Locations",
-			"TargetField": ["FarmCave", "Forage"],
-			"Entries": {
-				// // Fruit Forage
-				// "{{ModId}}_FruitForage": {
-				// 	"Id": "{{ModId}}_FruitForage",
-				// 	"ItemId": "(O){{Random:613, 634, 635, 636, 637, 638, 296, 410, 406, 396, 414, 296, 410, 406, 396, 414}}", // apple, apricot, orange, peach, pomegranate, cherry, salmonberry, blackberry, wild plum, spice berry, crystal fruit
-				// 	"MaxItems": 1,
-				// 	"Chance": 0.51,
-				// 	"Condition": "PLAYER_HAS_MAIL All {{ModId}}_FruitBundleDone",
-				// },
-				"{{ModId}}_FruitForage": {
-					"Id": "{{ModId}}_FruitForage",
-					"ItemId": "(O)613",
-					// "MaxItems": 1,
-					// "Chance": 0.99,
-					// "Condition": "PLAYER_HAS_MAIL All {{ModId}}_FruitBundleDone",
-				},
-				// Mushroom Forage
-				"{{ModId}}_MushroomForage": {
-					"Id": "{{ModId}}_MushroomForage",
-					"ItemId": "(O){{Random:257, 257, 257, 281, 281, 281, 404, 404, 404, 404, 420, 420, 422}}", // morel, chantarelle, common, red, purple
-					"MaxItems": 1,
-					"Chance": 0.51,
-					"Condition": "PLAYER_HAS_MAIL All {{ModId}}_MushroomBundleDone",
-				},
-			},
-		},
-
 	]
 }
